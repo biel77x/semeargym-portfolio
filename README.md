@@ -1,10 +1,45 @@
-# SemearGym — Portfolio Edition
+# SemearGym · Treinos do aluno e do professor
 
-**Gabriel Martins Barros | Projeto de portfólio para o Bootcamp Santander de Cibersegurança**
+**Gabriel Martins Barros** · Portfólio de cibersegurança aplicada · Santander Bootcamp
 
-Edição demonstrativa e independente, baseada em módulos selecionados do SemearGym V46. O objetivo é apresentar desenvolvimento de software, regras de negócio, privacidade e testes de autorização de forma segura.
+[![Verificação automatizada](https://github.com/biel77x/semeargym-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/biel77x/semeargym-portfolio/actions/workflows/ci.yml)
+[Modelo de ameaças](docs/THREAT-MODEL.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Segurança](SECURITY.md)
 
-> Não é a versão de produção. Nenhum cadastro, credencial, banco real, dispositivo biométrico, pagamento, gateway de catraca ou integração de terceiros foi incluído.
+Um aluno pode consultar a própria ficha. O professor precisa editar várias fichas. Como garantir que cada pessoa veja e altere apenas o que seu perfil permite? Esta demonstração reúne o fluxo do **SemearGym Mobile** e o painel **SemearGym Professores** em uma interface web.
+
+O [SemearSystem](https://github.com/biel77x/-semearsystem-portfolio) mostra o outro lado da operação, com matrículas, acesso e recebimentos.
+
+> Recorte independente da versão V46 com dados fictícios. Os dois projetos rodam separadamente, sem conexão com a academia, biometria, serviços de pagamento ou cadastros reais.
+
+## Jornada integrada · demonstração interativa
+
+Abra [central.html](public/central.html) localmente no navegador depois de baixar e extrair o projeto. Com o Vite em execução, use **Abrir jornada integrada** na tela principal.
+
+1. Na recepção, tente a entrada de Rafa. Confirme a renovação e simule a entrada de novo. Para Dani, valide um check-in e tente usá-lo duas vezes.
+2. Troque para **Aluno**. Conclua os três exercícios e envie a ficha.
+3. Como **Professor**, devolva um exercício. Corrija como aluno, reenvie e aprove como professor.
+4. Volte ao aluno. Confira o salto de 180 para 230 XP e compartilhe a conquista na comunidade.
+5. Em **Administrador**, confira os eventos, escolha o motivo do estorno e compare o saldo e a liberação de acesso.
+
+A jornada contém um cenário próprio em uma única aba. Trocar de perfil preserva a sessão. Recarregar reinicia os dados. Esta simulação não sincroniza abas, repositórios, a interface React original ou o laboratório HTTP. O seletor de perfis serve para demonstração. As regras locais estão em [rules.js](public/rules.js) e os [testes de fluxo](tests/flow.cjs) rodam com `node --test tests/flow.cjs`.
+
+## Roteiro de avaliação da interface original
+
+1. Selecione **Aluno A (ativo)**. Confira que o diretório mostra apenas o próprio cadastro e consulte a ficha.
+2. Troque para **Aluno B (Pass sem check-in)**. Observe como a ausência de check-in restringe a consulta ao treino.
+3. Como **Professor(a)**, selecione o aluno A, edite as repetições e salve a ficha fictícia. Volte ao perfil do aluno A para conferir a alteração.
+4. Como **Administrador**, confira a equipe. Nesta edição, só o professor edita treinos.
+
+## O que os testes verificam
+
+| Situação | Resultado esperado | Evidência |
+|---|---|---|
+| Aluno solicita a ficha de outro aluno | O servidor responde com HTTP 403 | [Teste HTTP](tests/lab.test.mjs) |
+| Professor tenta salvar uma revisão desatualizada | A regra rejeita a atualização | [Teste de revisão](tests/policy.test.mjs) |
+| Aluno Pass sem check-in | A consulta ao treino é negada | [Teste de acesso](tests/policy.test.mjs) |
+| Sessão encerrada é reutilizada | O servidor responde com HTTP 401 | [Teste HTTP](tests/lab.test.mjs) |
+
+A interface permite trocar de perfil para explorar as [regras de negócio](src/domain.mjs). O [servidor local](lab/server.mjs) verifica as permissões de forma independente. Os testes usam sessões simuladas e não validam a autenticação da academia.
 
 ## Funcionalidades
 
@@ -23,7 +58,9 @@ React · TypeScript/JavaScript · Vite · Vitest · Node.js · jsPDF · GitHub A
 Requisitos: Node.js 22.12+ (recomendado Node 24), npm e Git.
 
 ```bash
-npm install
+git clone https://github.com/biel77x/semeargym-portfolio.git
+cd semeargym-portfolio
+npm ci
 npm run dev
 ```
 
@@ -40,11 +77,11 @@ O comando de verificação executa a triagem de segredos, TypeScript, testes aut
 
 ## Demonstração no GitHub Pages
 
-Após revisão dos arquivos e publicação do repositório, em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions**. Na aba **Actions**, execute manualmente o workflow **Publish demo to Pages**. O Pages publica somente os arquivos estáticos de `dist`. O laboratório não será publicado.
+Para habilitar a demonstração, em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions**. Na aba **Actions**, execute manualmente o workflow **Publish demo to Pages**. O Pages publica somente os arquivos estáticos de `dist`. O laboratório não será publicado.
 
 ## Limitações e privacidade
 
-Os perfis da UI são selecionáveis deliberadamente; o navegador não é uma fronteira de segurança. O laboratório permite selecionar um perfil fictício para testar autorização em servidor, não simula autenticação de identidade real. Os dados são descartáveis. Os PDFs são exemplos, não documentos médicos, financeiros ou prescrições válidas. Não inclua dados pessoais reais, chaves ou segredos nos commits. A triagem automatizada é complementar à revisão humana. O lockfile deve ser produzido pelo primeiro `npm install` e pode ser versionado após revisão.
+Os perfis da UI são selecionáveis deliberadamente; o navegador não é uma fronteira de segurança. O laboratório permite selecionar um perfil fictício para testar autorização em servidor, não simula autenticação de identidade real. Os dados são descartáveis. Os PDFs são exemplos, não documentos médicos, financeiros ou prescrições válidas. Não inclua dados pessoais reais, chaves ou segredos nos commits. A triagem automatizada é complementar à revisão humana. O arquivo `package-lock.json` está versionado.
 
 ## English overview
 
