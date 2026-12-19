@@ -1,3 +1,5 @@
+<p align="center"><img src="public/semear-natal.webp" width="300" alt="Semear Fitness"></p>
+
 # SemearGym · Treinos do aluno e do professor
 
 **Gabriel Martins Barros** · Portfólio de cibersegurança aplicada · Santander Bootcamp
